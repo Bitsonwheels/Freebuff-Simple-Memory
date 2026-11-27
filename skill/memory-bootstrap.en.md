@@ -7,6 +7,10 @@
 > very failure the setup is meant to prevent. Switch languages by replacing the
 > stored skill, not by adding a second one.
 
+**Description** field — this is the trigger, not just a summary of the content:
+
+> At the start of every chat and every task, read the memory store first (MCP server "memory"): bootstrap rules, preferences, project facts — even when the chat continues from a summary. Maintains the store as soon as something durable appears. For every chat and every project.
+
 Wording for the skill's instructions field:
 
 ```markdown
@@ -29,6 +33,10 @@ start, written whenever durable facts appear.
 Do not reread after every message. Once at the start, on a topic change — and
 **again after context compaction or in a new context window**, because the rules
 are no longer in the conversation by then.
+
+The start applies just as much when a chat continues from a summary or when the
+first message jumps straight into a topic. Never wait until the user asks for the
+store.
 
 ## 2. Writing: what and when
 
