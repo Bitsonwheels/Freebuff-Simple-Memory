@@ -6,7 +6,7 @@ A backup lists entries as `## ID <n> — <topic>` sections, each with a fenced
 
 Usage:
     verify-backup.py --old old.md --new new.md
-    verify-backup.py --old old.md --new new.md --require "Keine festen IDs"
+    verify-backup.py --old old.md --new new.md --require "NO HARD-CODED IDs"
     verify-backup.py --self-test
 
 Exit codes: 0 = nothing missing, 1 = differences, 2 = usage or parse error.
@@ -125,7 +125,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--old", type=Path, help="backup that must be fully contained")
     parser.add_argument("--new", type=Path, help="backup to check")
     parser.add_argument("--require", action="append", default=[], metavar="TEXT",
-                        help="phrase that must appear in the new backup (repeatable)")
+                        help="phrase that must appear in the new backup (repeatable); "
+                             "case-sensitive, write it exactly as it appears in the store")
     parser.add_argument("--self-test", action="store_true", help="run built-in checks")
     args = parser.parse_args(argv)
 
