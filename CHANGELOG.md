@@ -9,6 +9,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Nothing yet.
 
+## [1.2.2] - 2026-11-27
+
+### Changed
+
+- English documentation uses English topic names throughout: `preferences`,
+  `decisions`, `tech` and `project-<name>`. The German pages keep `vorlieben`,
+  `entscheidungen`, `technik` and `projekt-<name>`. Both READMEs now state that
+  topic names follow the language of the store.
+- Every German page links to its English counterpart, so each pair points in
+  both directions.
+- `README.en.md` links both skill versions and repeats that only one of them may
+  be stored as an active skill.
+- `docs/quickstart.en.md` step 3 uses the English skill, states the one-version
+  rule, and documents `--require` in more detail.
+- `skill/memory-bootstrap.en.md` uses the placeholder `project-<name>`.
+
 ## [1.2.1] - 2026-11-27
 
 ### Added
