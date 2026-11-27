@@ -20,10 +20,10 @@ Nicht bei Langeweile: jeder Eintrag kostet fast nichts, jede Löschung ist endg�
   Inhalt. Dateiname mit Datum, alte Sicherungen nicht überschreiben.
 - [ ] **2. Bestand aufnehmen.** `dreaming(limit=50)` seitenweise durchgehen, damit
   auch Einträge auffallen, die eine Suche nie zeigt. Nichts ändern.
-- [ ] **3. Plan vorlegen.** Liste: was bleibt, was wird zusammengefasst, was fliegt —
+- [ ] **3. Plan vorlegen.** Liste: was bleibt, was wird zusammengefasst, was fliegt –
   je eine Zeile Begründung. Ohne Zustimmung passiert nichts.
 - [ ] **4. Zusammenführen.** Neuen Sammel-Eintrag per `add`, dann mit `get`
-  zurückslesen und Wort für Wort gegen die Originale prüfen.
+  zurücklesen und Wort für Wort gegen die Originale prüfen.
 - [ ] **5. Erst dann löschen.** Die Originale entfernen, sobald die Kopie
   nachweislich vollständig ist.
 - [ ] **6. Nachzählen.** `topics()` und `list()` gegen die Sicherung halten. Prüfen:
@@ -37,13 +37,13 @@ Nicht bei Langeweile: jeder Eintrag kostet fast nichts, jede Löschung ist endg�
 ### Regeln mitprüfen
 
 Mit `--require` lässt sich zusätzlich prüfen, ob bestimmte Regeln in der neuen
-Sicherung noch vorkommen — nützlich, wenn beim Zusammenführen Text verloren ging:
+Sicherung noch vorkommen – nützlich, wenn beim Zusammenführen Text verloren ging:
 
 ```
 python3 scripts/verify-backup.py --old alt.md --new neu.md --require "KEINE FESTEN IDs"
 ```
 
-Der Text muss **exakt so geschrieben werden, wie er im Speicher steht — Groß- und
+Der Text muss **exakt so geschrieben werden, wie er im Speicher steht – Groß- und
 Kleinschreibung zählt.** Steht im Eintrag `KEINE FESTEN IDs`, findet
 `--require "Keine festen IDs"` nichts und meldet die Phrase als fehlend. Im Zweifel
 den Ausdruck aus dem Eintrag kopieren statt ihn neu zu tippen.
@@ -65,5 +65,5 @@ Text. Gelöscht wird nur durch einen ausdrücklichen `delete`-Aufruf.
 
 Aus der Sicherung neu anlegen: `add` mit `content` aus dem Codeblock, `topic` aus
 der Überschrift, `keywords` und `importance` aus den Zeilen darüber. Die alte ID
-kommt nicht zurück — neue IDs werden fortlaufend vergeben. Verweise deshalb nie
+kommt nicht zurück – neue IDs werden fortlaufend vergeben. Verweise deshalb nie
 auf IDs, sondern auf Titel und Themen.
