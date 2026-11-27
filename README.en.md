@@ -1,4 +1,4 @@
-# memory-setup
+# Freebuff-Simple-Memory
 
 A memory layer for AI coding agents, built on a small MCP store with the tools
 `add`, `update`, `delete`, `get`, `list`, `search`, `topics` and `dreaming`.

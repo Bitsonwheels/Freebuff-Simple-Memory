@@ -1,4 +1,4 @@
-# memory-setup
+# Freebuff-Simple-Memory
 
 Gedächtnis-Schicht für KI-Coding-Agenten auf Basis eines MCP-Speichers mit den Werkzeugen `add`, `update`, `delete`, `get`, `list`, `search`, `topics`, `dreaming`. Ziel: Vorlieben, getroffene Entscheidungen und Projektfakten überleben Sitzungen und Kontextkürzungen.
 

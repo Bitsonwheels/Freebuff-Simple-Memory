@@ -7,7 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- Repository renamed from `memory-setup` to `Freebuff-Simple-Memory`; README
+  titles follow. GitHub redirects the old URL.
 
 ## [1.0.0] - 2026-11-27
 
