@@ -13,7 +13,7 @@ Ziel: in etwa zehn Minuten ein Gedächtnis, das den Sitzungsstart überlebt.
 ## 1. Bootstrap anlegen
 
 Den Text aus [`bootstrap/bootstrap.md`](../bootstrap/bootstrap.md) übernehmen und
-delegieren:
+als Eintrag speichern:
 
 ```
 add(
@@ -28,7 +28,7 @@ Wichtig: `importance` 5 nur für diesen einen Eintrag. Alles andere ist niedrige
 
 ## 2. Vorlieben anlegen
 
-Sprache, Ton und der Umgang mit Commit und Push gehören hierher — und nur hierher:
+Sprache, Ton und der Umgang mit Commit und Push gehören hierher – und nur hierher:
 
 ```
 add(
@@ -62,7 +62,7 @@ Drei Aufrufe, drei Erwartungen:
 | `topics()` | enthält die Themen, die du angelegt hast |
 
 Kommt beim ersten Aufruf nichts zurück, ist Schritt 1 nicht angekommen. Kommt ein
-leeres Thema zurück, ist das kein Fehler — ein Thema existiert erst mit seinem
+leeres Thema zurück, ist das kein Fehler – ein Thema existiert erst mit seinem
 ersten Eintrag.
 
 ## 6. Sicherung anlegen
@@ -84,7 +84,7 @@ vorkommen müssen:
 python3 scripts/verify-backup.py --old alt.md --new neu.md --require "KEINE FESTEN IDs"
 ```
 
-Der Text muss **exakt so geschrieben werden, wie er im Speicher steht — Groß- und
+Der Text muss **exakt so geschrieben werden, wie er im Speicher steht – Groß- und
 Kleinschreibung zählt.** `--require "Keine festen IDs"` findet nichts, wenn im
 Eintrag `KEINE FESTEN IDs` steht, und das Skript meldet die Phrase dann als
 fehlend. Am besten den Ausdruck direkt aus dem Eintrag kopieren, statt ihn aus dem
