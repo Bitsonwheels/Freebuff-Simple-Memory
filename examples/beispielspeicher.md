@@ -64,7 +64,7 @@ Kalender-Export als ICS unter /api/calendar.
 
 ```text
 Der ICS-Export schreibt alle Zeiten in UTC und markiert Termine ohne Zeitzone als
-ganztägig. Mehr als 500 Termine pro Export werden abgeschnitten — bewusste Grenze,
+ganztägig. Mehr als 500 Termine pro Export werden abgeschnitten – bewusste Grenze,
 weil Handys den Feed sonst nicht laden.
 ```
 

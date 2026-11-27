@@ -18,7 +18,7 @@ THEMEN
 
 FORM EINES EINTRAGS
 - Ein Eintrag = ein Gedanke, mit keywords, unter denen man später suchen würde.
-- Wichtigkeit: 5 kritisch (nur Kernregeln), 4 aktives Projekt oder Entscheidung, 3 abgeschlossen aber wissenwert, 2 Randnotiz, 1 Aufräumkandidat.
+- Wichtigkeit: 5 kritisch (nur Kernregeln), 4 aktives Projekt oder Entscheidung, 3 abgeschlossen aber wissenswert, 2 Randnotiz, 1 Aufräumkandidat.
 - Suche: EIN markanter Begriff als query. Mehrere Wörter zusammen liefern nichts, weil nur zusammenhängende Zeichenfolgen gefunden werden.
 
 PFLEGE
