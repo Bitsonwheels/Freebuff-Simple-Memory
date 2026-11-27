@@ -73,6 +73,21 @@ sich jede Löschung rekonstruieren. Prüfen mit:
 python3 scripts/verify-backup.py --old <alte-sicherung.md> --new <neue-sicherung.md>
 ```
 
+### Zu `--require`
+
+Optional lassen sich einzelne Regeln prüfen, die in der neuen Sicherung noch
+vorkommen müssen:
+
+```
+python3 scripts/verify-backup.py --old alt.md --new neu.md --require "KEINE FESTEN IDs"
+```
+
+Der Text muss **exakt so geschrieben werden, wie er im Speicher steht – Groß- und
+Kleinschreibung zählt.** `--require "Keine festen IDs"` findet nichts, wenn im
+Eintrag `KEINE FESTEN IDs` steht, und das Skript meldet die Phrase dann als
+fehlend. Am besten den Ausdruck direkt aus dem Eintrag kopieren, statt ihn aus dem
+Gedächtnis zu tippen.
+
 ## Reihenfolge, die sich bewährt hat
 
 Bootstrap → Vorlieben → Skill → `AGENTS.md` → Test → Sicherung. Wer mit der Skill

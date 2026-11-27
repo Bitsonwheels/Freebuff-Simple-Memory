@@ -32,6 +32,20 @@ Nicht bei Langeweile: jeder Eintrag kostet fast nichts, jede Löschung ist endg�
 
   Rückgabewert 0 heißt: alles aus der alten Sicherung ist noch da.
 
+### Regeln mitprüfen
+
+Mit `--require` lässt sich zusätzlich prüfen, ob bestimmte Regeln in der neuen
+Sicherung noch vorkommen – nützlich, wenn beim Zusammenführen Text verloren ging:
+
+```
+python3 scripts/verify-backup.py --old alt.md --new neu.md --require "KEINE FESTEN IDs"
+```
+
+Der Text muss **exakt so geschrieben werden, wie er im Speicher steht – Groß- und
+Kleinschreibung zählt.** Steht im Eintrag `KEINE FESTEN IDs`, findet
+`--require "Keine festen IDs"` nichts und meldet die Phrase als fehlend. Im Zweifel
+den Ausdruck aus dem Eintrag kopieren statt ihn neu zu tippen.
+
 ## Was nicht angefasst wird
 
 - der `_bootstrap`-Eintrag,
