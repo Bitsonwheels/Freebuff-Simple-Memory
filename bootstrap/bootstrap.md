@@ -1,5 +1,7 @@
 # Bootstrap-Eintrag (Thema `_bootstrap`)
 
+English version: [bootstrap.en.md](bootstrap.en.md)
+
 Wichtigkeit 5, Stichwörter: `bootstrap, regeln, sitzungsstart`.
 
 ```text
@@ -27,4 +29,4 @@ Auswahl, Wichtigkeit, Themen, Duplikate, Suche, Pflege, parallele Sitzungen: top
 
 ## Warum so kurz
 
-Der Eintrag wird bei jedem Sitzungsstart gelesen und kostet Kontext. Regeln, die erst beim Schreiben gebraucht werden (Wichtigkeitsskala, Duplikatverhalten, Umgang mit parallelen Sitzungen), liegen deshalb im Thema `technik` und werden nur bei Bedarf geladen.
+Der Eintrag wird bei jedem Sitzungsstart gelesen und kostet Kontext. Regeln, die erst beim Schreiben gebraucht werden (Wichtigkeitskala, Duplikatverhalten, Umgang mit parallelen Sitzungen), liegen deshalb im Thema `technik` und werden nur bei Bedarf geladen.

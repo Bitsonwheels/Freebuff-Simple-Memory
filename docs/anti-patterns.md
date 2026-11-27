@@ -1,6 +1,8 @@
 # Anti-Patterns
 
-Fehler, die in der Praxis aufgetreten sind – jeweils mit Symptom, Ursache und
+English version: [anti-patterns.en.md](anti-patterns.en.md)
+
+Fehler, die in der Praxis aufgetreten sind — jeweils mit Symptom, Ursache und
 Gegenmittel.
 
 ## 1. Der Speicher als Chatprotokoll
@@ -36,7 +38,7 @@ beginnt.
 hinpassen“.
 
 **Gegenmittel:** Der Bootstrap enthält nur, was beim Start gebraucht wird:
-Identität, Startreihenfolge, Arbeitsregeln, Verweis. Wichtigkeitsskala,
+Identität, Startreihenfolge, Arbeitsregeln, Verweis. Wichtigkeitskala,
 Duplikatverhalten und Pflegehinweise gehören in ein eigenes Thema und werden bei
 Bedarf geladen.
 
@@ -48,7 +50,7 @@ Bedarf geladen.
 
 **Gegenmittel:** Vor jedem Aufräumen alle Einträge als Markdown ablegen und mit
 `scripts/verify-backup.py` prüfen. Erst zusammenführen, Kopie verifizieren, dann
-löschen – nie umgekehrt.
+löschen — nie umgekehrt.
 
 ## 5. Mehrere Wörter in `search`
 
@@ -75,7 +77,7 @@ Stelle.
 **Symptom:** Eine parallele Sitzung hat den Eintrag geändert, das eigene `update`
 überschreibt die fremde Änderung.
 
-**Ursache:** `update` ersetzt den gesamten Inhalt, ohne Versionprüfung.
+**Ursache:** `update` ersetzt den gesamten Inhalt, ohne Versionsprüfung.
 
 **Gegenmittel:** Vor `update` und `delete` den Eintrag mit `get(id)` lesen. Weicht
 er vom erwarteten Stand ab: neueren Stand übernehmen oder nachfragen.
@@ -87,4 +89,4 @@ er vom erwarteten Stand ab: neueren Stand übernehmen oder nachfragen.
 **Ursache:** Ordnung wurde vor dem Inhalt geschaffen.
 
 **Gegenmittel:** Ein Thema entsteht mit seinem ersten Eintrag. Wenn ein Ablauf ein
-Thema erwähnt, das nicht existiert: nicht anlegen, sondern überspringen.
+Thema erwartet, das nicht existiert: nicht anlegen, sondern überspringen.
