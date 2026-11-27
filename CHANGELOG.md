@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Nothing yet.
 
+## [1.2.3] - 2026-11-27
+
+### Changed
+
+- Both skill versions state that the session start also applies when a chat is
+  continued from a summary or when the first message jumps straight into a topic;
+  the store is never read only after the user asks for it.
+- Both skill files now document the recommended description field. It names the
+  trigger — "at the start of every chat and every task" — instead of only
+  describing what the skill does, so an ordinary opening is enough to load it.
+
 ## [1.2.2] - 2026-11-27
 
 ### Changed
