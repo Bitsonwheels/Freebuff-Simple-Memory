@@ -1,0 +1,46 @@
+# Changelog
+
+All notable changes to this project are documented here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+Nothing yet.
+
+## [1.0.0] - 2026-11-27
+
+First public shape of the setup.
+
+### Added
+
+- `bootstrap/bootstrap.md` — the `_bootstrap` memory entry: identity, session start
+  order, six working rules, and a pointer to the detailed guide. Kept deliberately
+  short because it is read at every session start.
+- `leitfaden/speicherleitfaden.md` — detailed rules: what to store, what not to
+  store, topic layout, importance scale, merge/rename behaviour, concurrent
+  sessions, and the note that `search` matches contiguous strings only.
+- `agents-md/gedaechtnis.md` — a ready-to-paste `AGENTS.md` section for code
+  sessions, including repository precedence over the memory and behaviour when the
+  memory server is unavailable.
+- `skill/memory-bootstrap.md` — wording for an account-wide skill that triggers
+  the session start in every chat.
+- `README.md` — German overview, structure, design decisions and limits.
+- `README.en.md` — English translation.
+- `CHANGELOG.md` — this file.
+- `LICENSE` — MIT.
+
+### Design decisions
+
+- **One source for preferences.** Language and tone live only in the `vorlieben`
+  topic; duplicating them in the bootstrap makes two versions drift apart.
+- **No hard-coded record IDs.** The same store can be written by several sessions
+  on one machine, so topics and IDs change. Always resolve through `topics()`,
+  `list(topic=…)` and `get(id)`.
+- **One topic per project** (`projekt-<name>`) instead of a shared bucket.
+- **Back up before cleanup.** The server has neither a trash bin nor an undo;
+  merge first, verify the copy, delete the originals last.
+- **Cleanup only when it pays off** — around 25–30 records, on duplicates, or
+  after a project phase. `dreaming` is a paged read with a suggestion, not an
+  automation.
