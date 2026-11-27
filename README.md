@@ -13,21 +13,21 @@ English version: [README.en.md](README.en.md)
 | `agents-md/gedaechtnis.md` | Abschnitt für eine projektweite `AGENTS.md` (gilt für Code-Sitzungen, inkl. Vorrang und Server-Ausfall) |
 | `skill/memory-bootstrap.md` | Konto-Skill, die in jedem Chat angeboten wird und den Ablauf erzwingt |
 
+Jede Datei gibt es zusätzlich auf Englisch unter demselben Namen mit `.en.md`: [bootstrap](bootstrap/bootstrap.en.md) · [Leitfaden](leitfaden/speicherleitfaden.en.md) · [AGENTS.md](agents-md/gedaechtnis.en.md)
+
 ## Loslegen
 
 Neu hier? [docs/quickstart.md](docs/quickstart.md) führt in zehn Minuten vom leeren Speicher zum getesteten Setup.
 
 ## Dokumentation
 
-| Datei | Inhalt |
-|---|---|
-| [docs/quickstart.md](docs/quickstart.md) | Einrichtung in sechs Schritten, mit Erwartungswerten für den Test |
-| [docs/anti-patterns.md](docs/anti-patterns.md) | Acht Fehler mit Symptom, Ursache und Gegenmittel |
-| [docs/cleanup-runbook.md](docs/cleanup-runbook.md) | Aufräumlauf als Checkliste, inklusive was tabu ist |
-| [examples/beispielspeicher.md](examples/beispielspeicher.md) | Ausgefüllter Beispielspeicher als Vorlage |
-| [scripts/verify-backup.py](scripts/verify-backup.py) | Prüft, ob eine neue Sicherung alle Einträge der alten enthält |
-
-Englische Fassungen: [bootstrap](bootstrap/bootstrap.en.md) · [Leitfaden](leitfaden/speicherleitfaden.en.md) · [AGENTS.md-Abschnitt](agents-md/gedaechtnis.en.md)
+| Datei | Inhalt | Englisch |
+|---|---|---|
+| [docs/quickstart.md](docs/quickstart.md) | Einrichtung in sechs Schritten, mit Erwartungswerten für den Test | [en](docs/quickstart.en.md) |
+| [docs/anti-patterns.md](docs/anti-patterns.md) | Acht Fehler mit Symptom, Ursache und Gegenmittel | [en](docs/anti-patterns.en.md) |
+| [docs/cleanup-runbook.md](docs/cleanup-runbook.md) | Aufräumlauf als Checkliste, inklusive was tabu ist | [en](docs/cleanup-runbook.en.md) |
+| [examples/beispielspeicher.md](examples/beispielspeicher.md) | Ausgefüllter Beispielspeicher als Vorlage | [en](examples/beispielspeicher.en.md) |
+| [scripts/verify-backup.py](scripts/verify-backup.py) | Prüft, ob eine neue Sicherung alle Einträge der alten enthält | – |
 
 ## Vier Bausteine
 

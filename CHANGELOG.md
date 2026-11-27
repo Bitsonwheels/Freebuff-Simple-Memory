@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Nothing yet.
 
+## [1.2.0] - 2026-11-27
+
+### Added
+
+- `docs/quickstart.en.md`, `docs/anti-patterns.en.md`,
+  `docs/cleanup-runbook.en.md`, `examples/README.en.md` and
+  `examples/beispielspeicher.en.md` — English translations of all documentation.
+- `--require` phrases are case-sensitive; documented in the quickstart.
+
+### Changed
+
+- Both READMEs now link each document in both languages.
+
 ## [1.1.0] - 2026-11-27
 
 ### Added
