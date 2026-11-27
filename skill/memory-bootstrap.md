@@ -1,6 +1,15 @@
 # Skill: memory-bootstrap
 
-Als Konto-Skill speichern, damit sie in jedem Chat und jedem Projekt angeboten wird. Wortlaut für das Feld „Anweisungen“:
+> **Immer nur eine Fassung aktiv.** Von dieser Skill gibt es eine englische
+> Fassung: [`memory-bootstrap.en.md`](memory-bootstrap.en.md). Beide sind
+> alternative Wortlaute derselben Skill – genau eine davon als Konto-Skill
+> speichern, niemals beide. Zwei aktive Kopien lösen den Sitzungsstart doppelt aus
+> und lassen zwei Regelsätze auseinanderlaufen, also genau den Fehler, den das
+> Setup verhindern soll. Sprache wechseln heißt: gespeicherte Skill ersetzen, nicht
+> eine zweite daneben legen.
+
+Als Konto-Skill speichern, damit sie in jedem Chat und jedem Projekt angeboten wird.
+Wortlaut für das Feld „Anweisungen“:
 
 ```markdown
 # Gedächtnis: Bootstrap lesen und pflegen

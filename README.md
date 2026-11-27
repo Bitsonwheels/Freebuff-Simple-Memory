@@ -15,6 +15,8 @@ English version: [README.en.md](README.en.md)
 
 Jede Datei gibt es zusätzlich auf Englisch unter demselben Namen mit `.en.md`: [bootstrap](bootstrap/bootstrap.en.md) · [Leitfaden](leitfaden/speicherleitfaden.en.md) · [AGENTS.md](agents-md/gedaechtnis.en.md)
 
+**Die Skill gibt es in zwei Sprachen** – [deutsch](skill/memory-bootstrap.md), [englisch](skill/memory-bootstrap.en.md). Immer nur eine davon als Konto-Skill speichern; zwei aktive Fassungen starten den Ablauf doppelt und laufen auseinander.
+
 ## Loslegen
 
 Neu hier? [docs/quickstart.md](docs/quickstart.md) führt in zehn Minuten vom leeren Speicher zum getesteten Setup.

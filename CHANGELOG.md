@@ -9,6 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Nothing yet.
 
+## [1.2.1] - 2026-11-27
+
+### Added
+
+- `skill/memory-bootstrap.en.md` — English version of the skill, with a prominent
+  warning that only one of the two versions may be stored as an active skill.
+
+### Changed
+
+- `skill/memory-bootstrap.md` now carries the matching warning, and both READMEs
+  point at the two versions.
+- `docs/quickstart.md` and `docs/cleanup-runbook.md` (plus the English runbook)
+  document that `--require` phrases are case-sensitive.
+
 ## [1.2.0] - 2026-11-27
 
 ### Added
@@ -16,7 +30,6 @@ Nothing yet.
 - `docs/quickstart.en.md`, `docs/anti-patterns.en.md`,
   `docs/cleanup-runbook.en.md`, `examples/README.en.md` and
   `examples/beispielspeicher.en.md` — English translations of all documentation.
-- `--require` phrases are case-sensitive; documented in the quickstart.
 
 ### Changed
 

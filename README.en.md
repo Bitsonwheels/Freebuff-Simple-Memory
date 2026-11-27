@@ -14,9 +14,13 @@ German version: [README.md](README.md)
 | `bootstrap/bootstrap.en.md` | The `_bootstrap` entry: identity, start order, working rules, pointer to the details |
 | `leitfaden/speicherleitfaden.en.md` | Detailed rules: what to store, importance, topics, maintenance, concurrent sessions |
 | `agents-md/gedaechtnis.en.md` | Section for a project-wide `AGENTS.md` (code sessions, precedence, server outage) |
-| `skill/memory-bootstrap.md` | Account-wide skill that enforces the session start in every chat (German; translate if needed) |
+| `skill/memory-bootstrap.md` | Account-wide skill that enforces the session start in every chat |
 
 Every document also exists in German under the same name without `.en`.
+
+**The skill exists in two languages** — [German](skill/memory-bootstrap.md),
+[English](skill/memory-bootstrap.en.md). Store exactly one of them as an account
+skill; two active versions run the session start twice and drift apart.
 
 ## Getting started
 
