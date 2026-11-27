@@ -44,7 +44,7 @@ Store as soon as something durable shows up — not only on request:
   never add a second one next to it.
 
 There is no shared `projects` bucket; every project has its own
-`projekt-<name>`. A topic appears with its first entry — never in advance.
+`project-<name>`. A topic appears with its first entry — never in advance.
 
 Do not store: small talk, intermediate steps, transient errors, old TODOs,
 anything already covered by a project file in the repository.
@@ -98,6 +98,6 @@ The store complements project files; it does not replace them.
 ## Choosing a language
 
 Use the version that matches the language your assistant answers in. The topic
-names differ between the two (`vorlieben`/`entscheidungen`/`technik` versus
-`preferences`/`decisions`/`tech`), so pick one set and stay with it — mixed topic
-names are how duplicate facts start.
+names differ between the two (`preferences`/`decisions`/`tech` versus
+`vorlieben`/`entscheidungen`/`technik`), so pick one set and stay with it — mixed
+topic names are how duplicate facts start.

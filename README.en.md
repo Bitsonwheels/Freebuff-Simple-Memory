@@ -14,7 +14,7 @@ German version: [README.md](README.md)
 | `bootstrap/bootstrap.en.md` | The `_bootstrap` entry: identity, start order, working rules, pointer to the details |
 | `leitfaden/speicherleitfaden.en.md` | Detailed rules: what to store, importance, topics, maintenance, concurrent sessions |
 | `agents-md/gedaechtnis.en.md` | Section for a project-wide `AGENTS.md` (code sessions, precedence, server outage) |
-| `skill/memory-bootstrap.md` | Account-wide skill that enforces the session start in every chat |
+| `skill/memory-bootstrap.en.md` | Account-wide skill that enforces the session start in every chat |
 
 Every document also exists in German under the same name without `.en`.
 
@@ -51,22 +51,26 @@ store to a tested setup in about ten minutes.
 ## Session start
 
 1. `list(topic="_bootstrap", limit=1)` — rules and start order.
-2. `list(topic="vorlieben")` — language, tone, how commits and pushes are handled.
-3. `topics()` — then read only topics that actually exist (`projekt-<name>`,
-   `entscheidungen`, `technik`).
+2. `list(topic="preferences")` — language, tone, how commits and pushes are handled.
+3. `topics()` — then read only topics that actually exist (`project-<name>`,
+   `decisions`, `tech`).
 
 Nothing more: not after every message, and never the whole store.
 
+**Topic names follow the language of the setup:** `preferences`, `decisions`,
+`tech`, `project-<name>` in English; `vorlieben`, `entscheidungen`, `technik`,
+`projekt-<name>` in German. Pick one set and stay with it.
+
 ## Design decisions
 
-- **One source for preferences.** Language and tone live only in `vorlieben`;
+- **One source for preferences.** Language and tone live only in `preferences`;
   copies in the bootstrap drift apart.
 - **Keep the bootstrap short.** It is read at every start. Anything needed only
   when writing belongs in the guide.
 - **No hard-coded IDs.** The same store can be written by several sessions on one
   machine; topics and IDs change. Always resolve through `topics()`,
   `list(topic=…)` and `get(id)`.
-- **One topic per project** (`projekt-<name>`), no shared bucket.
+- **One topic per project** (`project-<name>`), no shared bucket.
 - **Back up before cleanup**, because the server has neither a trash bin nor undo.
 - **Cleanup only from roughly 25–30 records**, on duplicates, or after a project
   phase. `dreaming` is a paged read with a suggestion, not an automation.

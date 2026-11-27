@@ -1,8 +1,8 @@
 # Quickstart
 
-Goal: a memory that survives the session start, in about ten minutes.
-
 German version: [quickstart.md](quickstart.md)
+
+Goal: a memory that survives the session start, in about ten minutes.
 
 ## Prerequisites
 
@@ -41,9 +41,15 @@ add(
 
 ## 3. Store the skill
 
-Use the wording from [`skill/memory-bootstrap.md`](../skill/memory-bootstrap.md) as an
+Use the wording from
+[`skill/memory-bootstrap.en.md`](../skill/memory-bootstrap.en.md) as an
 account-wide skill. That triggers the session start in every chat, not just this
-project. The skill body is German; translate it if the assistant answers in English.
+project.
+
+The German version is [`skill/memory-bootstrap.md`](../skill/memory-bootstrap.md).
+Store **exactly one** of the two — two active copies run the session start twice
+and let two sets of rules drift apart. Switching languages means replacing the
+stored skill, not adding a second one.
 
 ## 4. Extend AGENTS.md
 
@@ -68,15 +74,25 @@ error — a topic exists only once its first entry does.
 ## 6. Create a backup
 
 Dump all entries to Markdown, format as in
-[`examples/beispielspeicher.en.md`](../examples/beispielspeicher.en.md). From then on
-every deletion can be reconstructed. Verify with:
+[`examples/beispielspeicher.en.md`](../examples/beispielspeicher.en.md). From then
+on every deletion can be reconstructed. Verify with:
 
 ```
 python3 scripts/verify-backup.py --old <old-backup.md> --new <new-backup.md>
 ```
 
-Phrases passed with `--require` are case-sensitive: match them exactly as they
-appear in the store.
+### About `--require`
+
+Optionally you can check that specific rules still appear in the new backup:
+
+```
+python3 scripts/verify-backup.py --old old.md --new new.md --require "NO HARD-CODED IDs"
+```
+
+The text must be written **exactly as it appears in the store — case matters.** If
+the entry says `NO HARD-CODED IDs`, then `--require "No hard-coded ids"` finds
+nothing and the script reports the phrase as missing. When in doubt, copy the
+expression out of the entry instead of retyping it.
 
 ## Order that works
 
