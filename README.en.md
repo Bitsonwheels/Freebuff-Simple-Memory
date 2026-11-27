@@ -12,9 +12,30 @@ German version: [README.md](README.md)
 | File | Purpose |
 |---|---|
 | `bootstrap/bootstrap.md` | The `_bootstrap` entry: identity, start order, working rules, pointer to the details |
-| `leitfaden/speicherleitfaden.md` | Detailed rules: what to store, importance, topics, maintenance, concurrent sessions (German) |
-| `agents-md/gedaechtnis.md` | Section for a project-wide `AGENTS.md` (code sessions, precedence, server outage) (German) |
-| `skill/memory-bootstrap.md` | Account-wide skill that enforces the session start in every chat (German) |
+| `leitfaden/speicherleitfaden.md` | Detailed rules: what to store, importance, topics, maintenance, concurrent sessions |
+| `agents-md/gedaechtnis.md` | Section for a project-wide `AGENTS.md` (code sessions, precedence, server outage) |
+| `skill/memory-bootstrap.md` | Account-wide skill that enforces the session start in every chat |
+
+English versions of the deep documents: [bootstrap](bootstrap/bootstrap.en.md) ·
+[guide](leitfaden/speicherleitfaden.en.md) ·
+[AGENTS.md section](agents-md/gedaechtnis.en.md)
+
+## Getting started
+
+New here? [docs/quickstart.md](docs/quickstart.md) takes you from an empty store
+to a tested setup in about ten minutes (German).
+
+## Documentation
+
+| File | Content |
+|---|---|
+| [docs/quickstart.md](docs/quickstart.md) | Setup in six steps, with expected results for the test |
+| [docs/anti-patterns.md](docs/anti-patterns.md) | Eight failure modes with symptom, cause and fix |
+| [docs/cleanup-runbook.md](docs/cleanup-runbook.md) | Cleanup as a checklist, including what never to touch |
+| [examples/beispielspeicher.md](examples/beispielspeicher.md) | A filled example store to copy from |
+| [scripts/verify-backup.py](scripts/verify-backup.py) | Checks that a new backup still contains every old entry |
+
+The docs are in German; the building blocks exist in English as linked above.
 
 ## The four building blocks
 

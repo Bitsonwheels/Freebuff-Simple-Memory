@@ -7,10 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [1.1.0] - 2026-11-27
+
+### Added
+
+- `docs/quickstart.md` — setup order (bootstrap → preferences → skill → AGENTS.md
+  → test → backup) with expected results for each check.
+- `docs/anti-patterns.md` — eight failure modes seen in practice: store as chat log,
+  hard-coded IDs, oversized bootstrap, deleting without backup, multi-word search,
+  duplicates across topics, `update` without `get`, topics created in advance.
+- `docs/cleanup-runbook.md` — cleanup as a checklist, plus what never to touch and
+  how to restore from a backup.
+- `examples/` — a filled example store for a fictional project, usable as a template.
+- `scripts/verify-backup.py` — compares two backups, reports missing or changed
+  entries, checks required phrases, and exits 0 only when nothing is missing.
+  Includes `--self-test`.
+- English versions of `bootstrap/bootstrap.md`, `leitfaden/speicherleitfaden.md`
+  and `agents-md/gedaechtnis.md` (`.en.md` suffixes).
+
 ### Changed
 
-- Repository renamed from `memory-setup` to `Freebuff-Simple-Memory`; README
-  titles follow. GitHub redirects the old URL.
+- Both READMEs now link the documentation table and the English building blocks.
 
 ## [1.0.0] - 2026-11-27
 
