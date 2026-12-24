@@ -110,4 +110,22 @@ chmod 644 "$blocked_project/AGENTS.md"
 run_uninstall --project "$blocked_project" >/dev/null 2>&1
 cmp -s "$tmp/AGENTS.blocked.original" "$blocked_project/AGENTS.md" || { echo "FAIL: blocked AGENTS.md was not restored on retry"; exit 1; }
 
+symlink_project="$tmp/symlink-project"
+symlink_target="$tmp/symlink-target.md"
+mkdir -p "$symlink_project"
+printf '# Shared rules\n' > "$symlink_target"
+cp "$symlink_target" "$tmp/AGENTS.symlink.original"
+ln -s ../symlink-target.md "$symlink_project/AGENTS.md"
+run_install "$symlink_project"
+[ -L "$symlink_project/AGENTS.md" ] || { echo "FAIL: install replaced symlinked AGENTS.md"; exit 1; }
+[ "$(readlink "$symlink_project/AGENTS.md")" = "../symlink-target.md" ] || { echo "FAIL: install changed symlink target path"; exit 1; }
+grep -q '^## 💾 Memory (MCP `memory`)$' "$symlink_target" || { echo "FAIL: install did not update symlink target"; exit 1; }
+grep -q '^# Shared rules$' "$symlink_target" || { echo "FAIL: symlink target content lost"; exit 1; }
+run_uninstall
+[ -L "$symlink_project/AGENTS.md" ] || { echo "FAIL: uninstall replaced symlinked AGENTS.md"; exit 1; }
+[ "$(readlink "$symlink_project/AGENTS.md")" = "../symlink-target.md" ] || { echo "FAIL: uninstall changed symlink target path"; exit 1; }
+cmp -s "$tmp/AGENTS.symlink.original" "$symlink_target" || { echo "FAIL: uninstall did not restore symlink target"; exit 1; }
+[ ! -e "$data" ] || { echo "FAIL: data directory remains after symlink test"; exit 1; }
+[ ! -e "$verify" ] || { echo "FAIL: verify command remains after symlink test"; exit 1; }
+
 echo "ok"

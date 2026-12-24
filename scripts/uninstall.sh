@@ -25,6 +25,16 @@ trap cleanup 0 1 2 15
 replace_file() {
 	replace_src=$1
 	replace_dst=$2
+	links=0
+	while [ -L "$replace_dst" ]; do
+		links=$((links + 1))
+		[ "$links" -le 40 ] || return 1
+		link_target=$(readlink -- "$replace_dst") || return 1
+		case "$link_target" in
+			/*) replace_dst=$link_target ;;
+			*) replace_dst=$(dirname -- "$replace_dst")/$link_target ;;
+		esac
+	done
 	if { [ -e "$replace_dst" ] || [ -L "$replace_dst" ]; } && [ ! -f "$replace_dst" ]; then
 		return 1
 	fi
@@ -141,7 +151,7 @@ while IFS= read -r recorded_project; do
 		failed=1
 		continue
 	fi
-	if [ -s "$tmp/agents.new" ]; then
+	if [ -s "$tmp/agents.new" ] || [ -L "$agents_file" ]; then
 		if ! replace_file "$tmp/agents.new" "$agents_file"; then
 			warn "cannot update $agents_file; left unchanged"
 			failed=1
