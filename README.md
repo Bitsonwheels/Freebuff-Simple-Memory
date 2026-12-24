@@ -21,26 +21,53 @@ start twice and drift apart.
 New here? [docs/quickstart.md](docs/quickstart.md) takes you from an empty store
 to a tested setup in about ten minutes.
 
-From a clone, install the local toolkit with:
+## Install & Uninstall
+
+Run the scripts from a clone.
+
+### Install
 
 ```sh
+sh scripts/install.sh
+# Also add the memory section to a project's AGENTS.md:
 sh scripts/install.sh --project /path/to/your/project
 ```
 
 The installer puts the reference files and an upload-ready `SKILL.md` under
 `${XDG_DATA_HOME:-~/.local/share}/freebuff-simple-memory`, installs
-`freebuff-memory-verify` in `~/.local/bin`, and adds the memory section to the
-project's `AGENTS.md`. If that file is read-only or contains an incomplete
-managed block, the installer stops before writing any files. It does not write
-to the memory store; add the bootstrap and preferences entries as described in
-the quickstart.
+`freebuff-memory-verify` in `~/.local/bin`, and optionally adds the memory
+section to `PROJECT_DIR/AGENTS.md` between managed markers.
 
-Remove the local installation with `sh scripts/uninstall.sh`. The script also
-cleans every `AGENTS.md` section recorded during installation; pass
-`--project DIR` to clean one that was not recorded. If one `AGENTS.md` cannot be
+Running it again replaces the managed section instead of adding a duplicate.
+If `AGENTS.md` is read-only or contains an incomplete managed block, the
+installer stops before writing any files. The installer does not write to the
+memory store; add the bootstrap and preferences entries as described in the
+[quickstart](docs/quickstart.md).
+
+### Uninstall
+
+```sh
+sh scripts/uninstall.sh
+# Clean an AGENTS.md that was not recorded during installation:
+sh scripts/uninstall.sh --project DIR
+```
+
+The uninstaller removes the installed reference files, `SKILL.md`, the project
+list, `freebuff-memory-verify`, and the managed `AGENTS.md` sections, including
+sections in projects recorded during installation. If one `AGENTS.md` cannot be
 updated, the script leaves it unchanged, cleans the rest, and exits with an
-error. Memory entries and an account skill uploaded under Settings > Skills are
-not touched.
+error.
+
+Memory entries in the MCP store and an account-wide skill uploaded under
+Settings > Skills are not touched. Remove them in the app if needed.
+
+### Environment
+
+| Variable | Purpose |
+|---|---|
+| `FREEBUFF_MEMORY_HOME` | Installation directory; defaults to `${XDG_DATA_HOME:-~/.local/share}/freebuff-simple-memory` |
+| `FREEBUFF_MEMORY_BIN` | Directory for `freebuff-memory-verify`; defaults to `~/.local/bin` |
+| `XDG_DATA_HOME` | Used when `FREEBUFF_MEMORY_HOME` is not set |
 
 ## Documentation
 | File | Content |
