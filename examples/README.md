@@ -1,18 +1,14 @@
-# Beispiele
+# Examples
 
-English version: [README.en.md](README.en.md)
+[`example-store.md`](example-store.md) shows a small, complete store for
+a fictional project — in the same format used for backups.
 
-[`beispielspeicher.md`](beispielspeicher.md) zeigt einen kleinen, vollständigen
-Speicher für ein fiktives Projekt – im selben Format, das auch für Sicherungen
-verwendet wird.
+Why it is useful:
 
-Wozu das gut ist:
+- You see what a **good** entry looks like: one thought, concrete, with keywords you
+  would search for later.
+- You see the importance scale applied instead of as a table.
+- You can use the format as a template for your own backup.
 
-- Man sieht, wie ein **guter** Eintrag aussieht: ein Gedanke, konkret, mit
-  Stichwörtern, die man später suchen würde.
-- Man sieht die Wichtigkeitsskala in Anwendung statt als Tabelle.
-- Man kann das Format als Vorlage für die eigene Sicherung nehmen.
-
-Zum Nachbauen: die Einträge mit `add` anlegen, Thema und Wichtigkeit wie angegeben.
-Die Zahlen in den Überschriften sind nur Beispiele – im eigenen Speicher vergibt
-der Server die IDs.
+To rebuild it: create the entries with `add`, topic and importance as given. The
+numbers in the headings are examples only — the server assigns IDs in your own store.

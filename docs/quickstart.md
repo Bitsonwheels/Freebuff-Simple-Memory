@@ -1,100 +1,98 @@
 # Quickstart
 
-English version: [quickstart.en.md](quickstart.en.md)
+Goal: a memory that survives the session start, in about ten minutes.
 
-Ziel: in etwa zehn Minuten ein Gedächtnis, das den Sitzungsstart überlebt.
+## Prerequisites
 
-## Voraussetzungen
+- The MCP server `memory` is running and reachable. Its tools: `add`, `update`,
+  `delete`, `get`, `list`, `search`, `topics`, `dreaming`.
+- A project with an `AGENTS.md` (for code sessions).
 
-- Der MCP-Server `memory` läuft und ist erreichbar. Seine Werkzeuge: `add`,
-  `update`, `delete`, `get`, `list`, `search`, `topics`, `dreaming`.
-- Ein Projekt mit einer `AGENTS.md` (für Code-Sitzungen).
+## 1. Create the bootstrap entry
 
-## 1. Bootstrap anlegen
-
-Den Text aus [`bootstrap/bootstrap.md`](../bootstrap/bootstrap.md) übernehmen und
-als Eintrag speichern:
+Take the text from [`bootstrap/bootstrap.md`](../bootstrap/bootstrap.md) and
+store it:
 
 ```
 add(
   topic="_bootstrap",
   importance=5,
-  keywords="bootstrap, regeln, sitzungsstart",
-  content=<Inhalt aus bootstrap/bootstrap.md>
+  keywords="bootstrap, rules, session-start",
+  content=<content from bootstrap/bootstrap.md>
 )
 ```
 
-Wichtig: `importance` 5 nur für diesen einen Eintrag. Alles andere ist niedriger.
+Important: `importance` 5 only for this one entry. Everything else is lower.
 
-## 2. Vorlieben anlegen
+## 2. Create the preferences entry
 
-Sprache, Ton und der Umgang mit Commit und Push gehören hierher – und nur hierher:
+Language, tone and how commits and pushes are handled belong here — and only here:
 
 ```
 add(
-  topic="vorlieben",
+  topic="preferences",
   importance=4,
-  keywords="deutsch, kein fachjargon, committen, pushen",
-  content="Antworten auf Deutsch, ohne Fachjargon.\nCode-Änderungen: erst committen und pushen, wenn ausdrücklich gesagt."
+  keywords="language, tone, commit, push",
+  content="Answer in English, no jargon.\nCode changes: commit and push only on explicit instruction."
 )
 ```
 
-## 3. Skill speichern
+## 3. Store the skill
 
-Den Wortlaut aus [`skill/memory-bootstrap.md`](../skill/memory-bootstrap.md) als
-Konto-Skill anlegen. Damit wird der Sitzungsstart in jedem Chat ausgelöst, nicht nur
-in diesem Projekt.
+Use the wording from
+[`skill/memory-bootstrap.md`](../skill/memory-bootstrap.md) as an
+account-wide skill. That triggers the session start in every chat, not just this
+project. Store it once — a second active copy runs the session start twice and
+lets the rules drift apart.
 
-## 4. AGENTS.md ergänzen
+## 4. Extend AGENTS.md
 
-Den Abschnitt aus [`agents-md/gedaechtnis.md`](../agents-md/gedaechtnis.md) in die
-`AGENTS.md` des Projekts einfügen. Er bringt zwei Dinge, die die Skill nicht kann:
-Vorrang des Repos und ein Verhalten für den Fall, dass der Server nicht läuft.
+Paste the section from
+[`agents-md/memory.md`](../agents-md/memory.md) into the project's
+`AGENTS.md`. It adds two things the skill cannot: repository precedence and
+behaviour when the server is not running.
 
-## 5. Testen
+## 5. Test
 
-Drei Aufrufe, drei Erwartungen:
+Three calls, three expectations:
 
-| Aufruf | Erwartung |
+| Call | Expectation |
 |---|---|
-| `list(topic="_bootstrap", limit=1)` | genau ein Eintrag mit Regeln und Startreihenfolge |
-| `list(topic="vorlieben")` | der Vorlieben-Eintrag |
-| `topics()` | enthält die Themen, die du angelegt hast |
+| `list(topic="_bootstrap", limit=1)` | exactly one entry with rules and start order |
+| `list(topic="preferences")` | the preferences entry |
+| `topics()` | contains the topics you created |
 
-Kommt beim ersten Aufruf nichts zurück, ist Schritt 1 nicht angekommen. Kommt ein
-leeres Thema zurück, ist das kein Fehler – ein Thema existiert erst mit seinem
-ersten Eintrag.
+If the first call returns nothing, step 1 did not land. An empty topic is not an
+error — a topic exists only once its first entry does.
 
-## 6. Sicherung anlegen
+## 6. Create a backup
 
-Alle Einträge als Markdown ablegen, Format wie in
-[`examples/beispielspeicher.md`](../examples/beispielspeicher.md). Ab dann lässt
-sich jede Löschung rekonstruieren. Prüfen mit:
-
-```
-python3 scripts/verify-backup.py --old <alte-sicherung.md> --new <neue-sicherung.md>
-```
-
-### Zu `--require`
-
-Optional lassen sich einzelne Regeln prüfen, die in der neuen Sicherung noch
-vorkommen müssen:
+Dump all entries to Markdown, format as in
+[`examples/example-store.md`](../examples/example-store.md). From then
+on every deletion can be reconstructed. Verify with:
 
 ```
-python3 scripts/verify-backup.py --old alt.md --new neu.md --require "KEINE FESTEN IDs"
+python3 scripts/verify-backup.py --old <old-backup.md> --new <new-backup.md>
 ```
 
-Der Text muss **exakt so geschrieben werden, wie er im Speicher steht – Groß- und
-Kleinschreibung zählt.** `--require "Keine festen IDs"` findet nichts, wenn im
-Eintrag `KEINE FESTEN IDs` steht, und das Skript meldet die Phrase dann als
-fehlend. Am besten den Ausdruck direkt aus dem Eintrag kopieren, statt ihn aus dem
-Gedächtnis zu tippen.
+### About `--require`
 
-## Reihenfolge, die sich bewährt hat
+Optionally you can check that specific rules still appear in the new backup:
 
-Bootstrap → Vorlieben → Skill → `AGENTS.md` → Test → Sicherung. Wer mit der Skill
-anfängt, hat beim ersten Start nichts zu lesen; wer mit der Sicherung anfängt,
-sichert einen leeren Speicher.
+```
+python3 scripts/verify-backup.py --old old.md --new new.md --require "NO HARD-CODED IDs"
+```
 
-Wenn etwas klemmt: [Anti-Patterns](anti-patterns.md) lesen, dort stehen die
-Fehler, die wir selbst gemacht haben.
+The text must be written **exactly as it appears in the store — case matters.** If
+the entry says `NO HARD-CODED IDs`, then `--require "No hard-coded ids"` finds
+nothing and the script reports the phrase as missing. When in doubt, copy the
+expression out of the entry instead of retyping it.
+
+## Order that works
+
+Bootstrap → preferences → skill → `AGENTS.md` → test → backup. Starting with the
+skill leaves the first start nothing to read; starting with the backup backs up an
+empty store.
+
+If something gets stuck: read [Anti-Patterns](anti-patterns.md) — the failures we
+made ourselves are in there.

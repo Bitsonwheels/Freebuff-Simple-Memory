@@ -93,11 +93,11 @@ def report(old_path: Path, new_path: Path, required: list[str]) -> int:
 
 
 def self_test() -> int:
-    base = "# Backup\n\n## ID {i} — topic\n\n- Wichtigkeit: 4\n\n```text\n{body}\n```\n"
-    old_text = base.format(i=1, body="eins") + "\n" + base.format(i=2, body="zwei")
-    same_text = base.format(i=1, body="eins") + "\n" + base.format(i=2, body="zwei") + "\n" + base.format(i=3, body="drei")
-    changed_text = base.format(i=1, body="eins geändert") + "\n" + base.format(i=2, body="zwei")
-    missing_text = base.format(i=1, body="eins")
+    base = "# Backup\n\n## ID {i} — topic\n\n- Importance: 4\n\n```text\n{body}\n```\n"
+    old_text = base.format(i=1, body="one") + "\n" + base.format(i=2, body="two")
+    same_text = base.format(i=1, body="one") + "\n" + base.format(i=2, body="two") + "\n" + base.format(i=3, body="three")
+    changed_text = base.format(i=1, body="one changed") + "\n" + base.format(i=2, body="two")
+    missing_text = base.format(i=1, body="one")
 
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

@@ -6,8 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
-
-Nothing yet.
+### Changed
+- Documentation is English-only. The German pages were removed and the English
+  pages moved to canonical paths (`README.md`, `bootstrap/bootstrap.md`,
+  `guide/memory-guide.md`, `agents-md/memory.md`, `skill/memory-bootstrap.md`,
+  `docs/*.md`, `examples/README.md`, `examples/example-store.md`).
 
 ## [1.2.3] - 2026-11-27
 

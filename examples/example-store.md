@@ -2,8 +2,6 @@
 
 Six entries in four topics. Shows format, importance and keywords.
 
-German version: [beispielspeicher.md](beispielspeicher.md)
-
 ---
 
 ## ID 1 — `_bootstrap`

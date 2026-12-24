@@ -1,69 +1,67 @@
-# Cleanup-Runbook
+# Cleanup runbook
 
-English version: [cleanup-runbook.en.md](cleanup-runbook.en.md)
+The procedure that has worked in practice. Applies to cleanup runs of any size.
 
-Der Ablauf, der sich in der Praxis bewährt hat. Gilt für Aufräumläufe jeder Größe.
+## When
 
-## Wann
+- from roughly 25–30 entries,
+- as soon as the same fact sits in two places,
+- after a finished project phase,
+- when an entry is provably outdated.
 
-- ab etwa 25–30 Einträgen,
-- sobald derselbe Fakt an zwei Stellen steht,
-- nach einem abgeschlossenen Projektabschnitt,
-- wenn ein Eintrag nachweislich veraltet ist.
+Not out of boredom: every entry costs almost nothing, every deletion is final.
 
-Nicht bei Langeweile: jeder Eintrag kostet fast nichts, jede Löschung ist endgültig.
+## Procedure
 
-## Ablauf
-
-- [ ] **1. Sichern.** Alle Themen auslesen (`topics()`, dann `list(topic=…)`) und die
-  Einträge als Markdown ablegen: ID, Thema, Wichtigkeit, Stichwörter, Zeitstempel,
-  Inhalt. Dateiname mit Datum, alte Sicherungen nicht überschreiben.
-- [ ] **2. Bestand aufnehmen.** `dreaming(limit=50)` seitenweise durchgehen, damit
-  auch Einträge auffallen, die eine Suche nie zeigt. Nichts ändern.
-- [ ] **3. Plan vorlegen.** Liste: was bleibt, was wird zusammengefasst, was fliegt –
-  je eine Zeile Begründung. Ohne Zustimmung passiert nichts.
-- [ ] **4. Zusammenführen.** Neuen Sammel-Eintrag per `add`, dann mit `get`
-  zurücklesen und Wort für Wort gegen die Originale prüfen.
-- [ ] **5. Erst dann löschen.** Die Originale entfernen, sobald die Kopie
-  nachweislich vollständig ist.
-- [ ] **6. Nachzählen.** `topics()` und `list()` gegen die Sicherung halten. Prüfen:
+- [ ] **1. Back up.** Read all topics (`topics()`, then `list(topic=…)`) and write the
+  entries to Markdown: ID, topic, importance, keywords, timestamps, content. Put the
+  date in the filename; never overwrite older backups.
+- [ ] **2. Take inventory.** Page through `dreaming(limit=50)` so entries show up
+  that a search would never surface. Change nothing.
+- [ ] **3. Present a plan.** A list: what stays, what gets merged, what goes — one
+  line of reasoning each. Nothing happens without approval.
+- [ ] **4. Merge.** Create the new consolidated entry with `add`, read it back with
+  `get`, and compare it word by word against the originals.
+- [ ] **5. Delete only then.** Remove the originals once the copy is provably
+  complete.
+- [ ] **6. Recount.** Check `topics()` and `list()` against the backup:
 
   ```
-  python3 scripts/verify-backup.py --old sicherung-alt.md --new sicherung-neu.md
+  python3 scripts/verify-backup.py --old backup-old.md --new backup-new.md
   ```
 
-  Rückgabewert 0 heißt: alles aus der alten Sicherung ist noch da.
+  Exit code 0 means everything from the old backup is still there.
 
-### Regeln mitprüfen
+### Checking specific rules
 
-Mit `--require` lässt sich zusätzlich prüfen, ob bestimmte Regeln in der neuen
-Sicherung noch vorkommen – nützlich, wenn beim Zusammenführen Text verloren ging:
+`--require` additionally checks that given rules still appear in the new backup —
+useful when a merge may have dropped text:
 
 ```
-python3 scripts/verify-backup.py --old alt.md --new neu.md --require "KEINE FESTEN IDs"
+python3 scripts/verify-backup.py --old old.md --new new.md --require "NO HARD-CODED IDs"
 ```
 
-Der Text muss **exakt so geschrieben werden, wie er im Speicher steht – Groß- und
-Kleinschreibung zählt.** Steht im Eintrag `KEINE FESTEN IDs`, findet
-`--require "Keine festen IDs"` nichts und meldet die Phrase als fehlend. Im Zweifel
-den Ausdruck aus dem Eintrag kopieren statt ihn neu zu tippen.
+The text must be written **exactly as it appears in the store — case matters.** If
+the entry says `NO HARD-CODED IDs`, then `--require "No hard-coded ids"` finds
+nothing and the script reports the phrase as missing. When in doubt, copy the
+expression out of the entry instead of retyping it.
 
-## Was nicht angefasst wird
+## What never to touch
 
-- der `_bootstrap`-Eintrag,
-- die Vorlieben,
-- Entscheidungen mit Begründung.
+- the `_bootstrap` entry,
+- preferences,
+- decisions with their reasoning.
 
-Sie sind klein, teuer wiederherzustellen und erklären später das „warum“.
+They are small, expensive to reconstruct, and explain the "why" later.
 
-## Was `dreaming` nicht ist
+## What `dreaming` is not
 
-Kein Aufräum-Automat. Es liefert Einträge seitenweise plus einen Vorschlag als
-Text. Gelöscht wird nur durch einen ausdrücklichen `delete`-Aufruf.
+Not a cleanup automaton. It returns entries page by page plus a suggestion as text.
+Deletions happen only through an explicit `delete` call.
 
-## Wenn etwas verloren ging
+## If something got lost
 
-Aus der Sicherung neu anlegen: `add` mit `content` aus dem Codeblock, `topic` aus
-der Überschrift, `keywords` und `importance` aus den Zeilen darüber. Die alte ID
-kommt nicht zurück – neue IDs werden fortlaufend vergeben. Verweise deshalb nie
-auf IDs, sondern auf Titel und Themen.
+Recreate it from the backup: `add` with the `content` from the fenced block, the
+`topic` from the heading, `keywords` and `importance` from the lines above it. The
+old ID does not come back — new IDs are assigned incrementally. That is why you
+refer to entries by title and topic, never by ID.

@@ -1,92 +1,82 @@
-# Anti-Patterns
+# Anti-patterns
 
-English version: [anti-patterns.en.md](anti-patterns.en.md)
+Failures that showed up in practice — each with symptom, cause and fix.
 
-Fehler, die in der Praxis aufgetreten sind – jeweils mit Symptom, Ursache und
-Gegenmittel.
+## 1. The store as a chat log
 
-## 1. Der Speicher als Chatprotokoll
+**Symptom:** After two weeks there are 80 entries and search returns noise.
 
-**Symptom:** Nach zwei Wochen stehen 80 Einträge im Speicher und die Suche liefert
-Rauschen.
+**Cause:** Intermediate steps, error messages and "done that" get stored too.
 
-**Ursache:** Zwischenschritte, Fehlermeldungen und „habe ich erledigt“ werden
-mitgespeichert.
+**Fix:** Durable facts only: preferences, decisions with reasoning, project facts,
+recurring procedures. Everything else belongs in the chat, not the store.
 
-**Gegenmittel:** Nur Dauerhaftes: Vorlieben, Entscheidungen mit Begründung,
-Projektfakten, wiederkehrende Abläufe. Alles andere gehört in den Chat, nicht in
-den Speicher.
+## 2. Hard-coded IDs in the bootstrap or a project file
 
-## 2. Feste IDs in Bootstrap oder Projektdatei
+**Symptom:** The bootstrap refers to "ID 3" for preferences, but something else
+sits there now.
 
-**Symptom:** Der Bootstrap verweist auf „ID 3“ für die Vorlieben, dort steht aber
-inzwischen etwas anderes.
+**Cause:** IDs are assigned incrementally, and on one machine several sessions
+write to the same store. A written-down map is wrong within minutes.
 
-**Ursache:** IDs werden fortlaufend vergeben, und auf einem Rechner schreiben
-mehrere Sitzungen in denselben Speicher. Eine eingetragene Karte ist binnen
-Minuten falsch.
+**Fix:** Always resolve through `topics()` and `list(topic=…)`, single entries
+through `get(id)`. Refer to entries by their title, not their number.
 
-**Gegenmittel:** Immer über `topics()` und `list(topic=…)` auflösen, einzelne
-Einträge über `get(id)`. Einträge über ihren Titel nennen, nicht über ihre Nummer.
+## 3. A bootstrap that explains everything
 
-## 3. Ein Bootstrap, der alles erklärt
+**Symptom:** The session start costs 800 words of context before the first task
+begins.
 
-**Symptom:** Der Sitzungsstart kostet 800 Wörter Kontext, bevor die erste Aufgabe
-beginnt.
+**Cause:** Every detailed rule lives in the bootstrap because it "fits there too".
 
-**Ursache:** Alle Detailregeln stehen im Bootstrap, weil sie dort „auch noch
-hinpassen“.
+**Fix:** The bootstrap holds only what starting needs: identity, start order,
+working rules, a pointer. Importance scale, duplicate behaviour and maintenance
+notes belong in their own topic and are loaded on demand.
 
-**Gegenmittel:** Der Bootstrap enthält nur, was beim Start gebraucht wird:
-Identität, Startreihenfolge, Arbeitsregeln, Verweis. Wichtigkeitsskala,
-Duplikatverhalten und Pflegehinweise gehören in ein eigenes Thema und werden bei
-Bedarf geladen.
+## 4. Deleting without a backup
 
-## 4. Löschen ohne Sicherung
+**Symptom:** After a cleanup run an entry that mattered is gone.
 
-**Symptom:** Nach einem Aufräumlauf fehlt ein Eintrag, der wichtig war.
+**Cause:** The store has neither a trash bin nor an undo. `delete` is final.
 
-**Ursache:** Der Speicher hat weder Papierkorb noch Undo. `delete` ist endgültig.
+**Fix:** Before every cleanup, dump all entries to Markdown and check them with
+`scripts/verify-backup.py`. Merge first, verify the copy, delete last — never the
+other way round.
 
-**Gegenmittel:** Vor jedem Aufräumen alle Einträge als Markdown ablegen und mit
-`scripts/verify-backup.py` prüfen. Erst zusammenführen, Kopie verifizieren, dann
-löschen – nie umgekehrt.
+## 5. Several words in `search`
 
-## 5. Mehrere Wörter in `search`
+**Symptom:** `search(query="backup cleanup trash")` returns nothing although all
+three words appear in the entry.
 
-**Symptom:** `search(query="Sicherung Aufräumen Papierkorb")` liefert nichts,
-obwohl alle drei Wörter im Eintrag stehen.
+**Cause:** `search` matches contiguous strings, not sets of words.
 
-**Ursache:** `search` findet zusammenhängende Zeichenfolgen, keine Wortmengen.
+**Fix:** One distinctive term per query, ideally one of the stored `keywords`. To
+see a topic's contents, use `list(topic=…)` instead.
 
-**Gegenmittel:** Einen markanten Begriff pro Suche, am besten eines der hinterlegten
-`keywords`. Wenn du den Bestand eines Themas sehen willst: `list(topic=…)`.
+## 6. Duplicates across topics
 
-## 6. Duplikate über Themen hinweg
+**Symptom:** The same fact sits in `tech` and in `project-x`, and the two drift
+apart later.
 
-**Symptom:** Derselbe Fakt liegt in `technik` und in `projekt-x`, später werden die
-beiden auseinandergepflegt.
+**Cause:** `add` only detects duplicates within the same topic.
 
-**Ursache:** `add` prüft Duplikate nur innerhalb desselben Themas.
+**Fix:** `search()` with one keyword before creating an entry. One fact, one place.
 
-**Gegenmittel:** Vor dem Anlegen kurz `search()` mit einem Stichwort. Ein Fakt, eine
-Stelle.
+## 7. `update` without a preceding `get`
 
-## 7. `update` ohne vorheriges `get`
+**Symptom:** A concurrent session changed the entry; your own `update` overwrites
+that change.
 
-**Symptom:** Eine parallele Sitzung hat den Eintrag geändert, das eigene `update`
-überschreibt die fremde Änderung.
+**Cause:** `update` replaces the whole content without a version check.
 
-**Ursache:** `update` ersetzt den gesamten Inhalt, ohne Versionprüfung.
+**Fix:** Read the entry with `get(id)` before `update` and `delete`. If it differs
+from what you expect: adopt the newer state or ask.
 
-**Gegenmittel:** Vor `update` und `delete` den Eintrag mit `get(id)` lesen. Weicht
-er vom erwarteten Stand ab: neueren Stand übernehmen oder nachfragen.
+## 8. Topics created in advance
 
-## 8. Themen auf Vorrat anlegen
+**Symptom:** `topics()` lists ten topics, six of them empty.
 
-**Symptom:** `topics()` listet zehn Themen, sechs davon leer.
+**Cause:** Structure was created before content.
 
-**Ursache:** Ordnung wurde vor dem Inhalt geschaffen.
-
-**Gegenmittel:** Ein Thema entsteht mit seinem ersten Eintrag. Wenn ein Ablauf ein
-Thema erwähnt, das nicht existiert: nicht anlegen, sondern überspringen.
+**Fix:** A topic appears with its first entry. If a procedure mentions a topic that
+does not exist: skip it, do not create it.
