@@ -14,8 +14,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `scripts/uninstall.sh` removes the local installation and the managed
   `AGENTS.md` sections, including projects recorded during installation. Memory
   entries and an uploaded account skill are left untouched.
-- `scripts/install.test.sh` covers installation, idempotency, and uninstallation;
-  it replaces the unrelated gortex test.
+- `scripts/install.test.sh` covers installation, idempotency, uninstallation,
+  invalid or read-only `AGENTS.md`, and partial uninstall failures; it replaces
+  the unrelated gortex test.
 
 ### Changed
 - Documentation is English-only. The German pages were removed and the English

@@ -30,13 +30,17 @@ sh scripts/install.sh --project /path/to/your/project
 The installer puts the reference files and an upload-ready `SKILL.md` under
 `${XDG_DATA_HOME:-~/.local/share}/freebuff-simple-memory`, installs
 `freebuff-memory-verify` in `~/.local/bin`, and adds the memory section to the
-project's `AGENTS.md`. It does not write to the memory store; add the bootstrap
-and preferences entries as described in the quickstart.
+project's `AGENTS.md`. If that file is read-only or contains an incomplete
+managed block, the installer stops before writing any files. It does not write
+to the memory store; add the bootstrap and preferences entries as described in
+the quickstart.
 
 Remove the local installation with `sh scripts/uninstall.sh`. The script also
 cleans every `AGENTS.md` section recorded during installation; pass
-`--project DIR` to clean one that was not recorded. Memory entries and an
-account skill uploaded under Settings > Skills are not touched.
+`--project DIR` to clean one that was not recorded. If one `AGENTS.md` cannot be
+updated, the script leaves it unchanged, cleans the rest, and exits with an
+error. Memory entries and an account skill uploaded under Settings > Skills are
+not touched.
 
 ## Documentation
 | File | Content |
@@ -46,6 +50,7 @@ account skill uploaded under Settings > Skills are not touched.
 | [docs/cleanup-runbook.md](docs/cleanup-runbook.md) | Cleanup as a checklist, including what never to touch |
 | [examples/example-store.md](examples/example-store.md) | A filled example store to copy from |
 | [scripts/verify-backup.py](scripts/verify-backup.py) | Checks that a new backup still contains every old entry |
+| [scripts/install.test.sh](scripts/install.test.sh) | Checks installation, uninstallation, invalid or read-only `AGENTS.md`, and partial uninstall failures |
 
 ## The four building blocks
 1. **Skill** — the cross-chat, cross-project bracket: run the session start, store
