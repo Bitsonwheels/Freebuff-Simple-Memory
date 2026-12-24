@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `scripts/install.sh` installs the reference files and an upload-ready
+  `SKILL.md` under `${XDG_DATA_HOME:-~/.local/share}/freebuff-simple-memory`,
+  installs `freebuff-memory-verify` in `~/.local/bin`, and can add the memory
+  section to a project's `AGENTS.md` between managed markers.
+- `scripts/uninstall.sh` removes the local installation and the managed
+  `AGENTS.md` sections, including projects recorded during installation. Memory
+  entries and an uploaded account skill are left untouched.
+- `scripts/install.test.sh` covers installation, idempotency, and uninstallation;
+  it replaces the unrelated gortex test.
+
 ### Changed
 - Documentation is English-only. The German pages were removed and the English
   pages moved to canonical paths (`README.md`, `bootstrap/bootstrap.md`,

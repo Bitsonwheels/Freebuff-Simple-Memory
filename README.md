@@ -11,6 +11,8 @@ compaction.
 | `guide/memory-guide.md` | Detailed rules: what to store, importance, topics, maintenance, concurrent sessions |
 | `agents-md/memory.md` | Section for a project-wide `AGENTS.md` (code sessions, precedence, server outage) |
 | `skill/memory-bootstrap.md` | Account-wide skill that enforces the session start in every chat |
+| `scripts/install.sh` | Installs the local toolkit and helper command, and optionally adds the memory section to a project's `AGENTS.md` |
+| `scripts/uninstall.sh` | Removes the local installation and the managed `AGENTS.md` sections |
 
 **Store the skill once** as an account skill; two active copies run the session
 start twice and drift apart.
@@ -18,6 +20,23 @@ start twice and drift apart.
 ## Getting started
 New here? [docs/quickstart.md](docs/quickstart.md) takes you from an empty store
 to a tested setup in about ten minutes.
+
+From a clone, install the local toolkit with:
+
+```sh
+sh scripts/install.sh --project /path/to/your/project
+```
+
+The installer puts the reference files and an upload-ready `SKILL.md` under
+`${XDG_DATA_HOME:-~/.local/share}/freebuff-simple-memory`, installs
+`freebuff-memory-verify` in `~/.local/bin`, and adds the memory section to the
+project's `AGENTS.md`. It does not write to the memory store; add the bootstrap
+and preferences entries as described in the quickstart.
+
+Remove the local installation with `sh scripts/uninstall.sh`. The script also
+cleans every `AGENTS.md` section recorded during installation; pass
+`--project DIR` to clean one that was not recorded. Memory entries and an
+account skill uploaded under Settings > Skills are not touched.
 
 ## Documentation
 | File | Content |
